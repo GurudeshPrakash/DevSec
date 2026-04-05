@@ -1,0 +1,3 @@
+NIST Special Publication 800-53 establishes security and privacy controls for federal information systems. Key areas include Access Control (AC), Audit and Accountability (AU), and System and Communications Protection (SC). Applications must enforce least privilege, implement centralized audit logging, and utilize FIPS-validated cryptography.
+
+(Extrapolated for DevSec RAG test dataset.)

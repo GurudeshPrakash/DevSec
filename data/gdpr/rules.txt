@@ -1,0 +1,3 @@
+The General Data Protection Regulation (GDPR) enforces strict rules on data processing in the EU. Systems must ensure data minimization, purpose limitation, and strong encryption (AES-256) at rest and TLS 1.3 in transit. User consent is mandatory. Systems must implement the Right to be Forgotten and allow comprehensive data export.
+
+(Extrapolated for DevSec RAG test dataset.)

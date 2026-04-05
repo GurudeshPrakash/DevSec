@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-dotenv
+pydantic
+chromadb
+sentence-transformers
+transformers
+torch
+peft
+accelerate
+bitsandbytes
+pandas
+scikit-learn
+python-multipart

@@ -1,0 +1,252 @@
+[
+    {
+        "instruction": "Generate a secure prompt for a Cloud Service using Flask that implements access token rotation deployed in USA.",
+        "input": "",
+        "output": "Generate a defensive coding prompt for Flask systems. Enforce OWASP authentication and session management, OWASP authentication and session management, and secure dependency management. Ensure compliance with CCPA by applying data usage limitation, privacy protection. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a E-Commerce System using Node.js that implements multi-factor authentication deployed in Sri Lanka.",
+        "input": "",
+        "output": "Generate a security-focused prompt for multi-factor authentication in a E-Commerce System using Node.js. Enforce rate limiting and abuse prevention, secure dependency management, and secure configuration and secrets management. Ensure compliance with Sri Lanka PDPA by applying data minimization, secure storage, access control. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a REST API using Django that implements rate limiting deployed in Singapore.",
+        "input": "",
+        "output": "Design a zero-trust oriented development prompt. Enforce input validation and sanitization, secure configuration and secrets management, and secure dependency management. Ensure compliance with PDPA Singapore by applying purpose limitation, data security. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a IoT Backend using React that implements access token rotation deployed in USA.",
+        "input": "",
+        "output": "Design a legally compliant AI coding prompt for IoT Backend using React. Enforce secure dependency management, rate limiting and abuse prevention, and protection against injection attacks. Ensure compliance with CCPA by applying data usage limitation, privacy protection. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a REST API using Django that implements audit logging deployed in EU.",
+        "input": "",
+        "output": "Generate a secure-by-design AI coding prompt. Enforce secure dependency management, protection against injection attacks, and audit logging and monitoring. Ensure compliance with GDPR by applying lawful processing, consent management, encryption. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Web Application using ASP.NET Core that implements role-based access control deployed in USA.",
+        "input": "",
+        "output": "Build a policy-enforced AI prompt for role-based access control in Web Application. Enforce secure configuration and secrets management, encryption at rest and in transit, and secure error handling. Ensure compliance with CCPA by applying data usage limitation, privacy protection. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a REST API using Java Spring Boot that implements session handling deployed in UK.",
+        "input": "",
+        "output": "Generate a defensive coding prompt for Java Spring Boot systems. Enforce audit logging and monitoring, secure dependency management, and rate limiting and abuse prevention. Ensure compliance with UK GDPR by applying data protection, accountability. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a IoT Backend using Ruby on Rails that implements data anonymization deployed in UK.",
+        "input": "",
+        "output": "Design a zero-trust oriented development prompt. Enforce audit logging and monitoring, secure error handling, and secure error handling. Ensure compliance with UK GDPR by applying data protection, accountability. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Web Application using ASP.NET Core that implements data anonymization deployed in Sri Lanka.",
+        "input": "",
+        "output": "Develop a secure AI coding prompt for a ASP.NET Core Web Application implementing data anonymization. Enforce protection against injection attacks, OWASP API security top 10, and secure dependency management. Ensure compliance with Sri Lanka PDPA by applying data minimization, secure storage, access control. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a REST API using Node.js that implements password reset deployed in Singapore.",
+        "input": "",
+        "output": "Develop a secure AI coding prompt for a Node.js REST API implementing password reset. Enforce OWASP authentication and session management, secure dependency management, and secure dependency management. Ensure compliance with PDPA Singapore by applying purpose limitation, data security. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a IoT Backend using Vue + Node.js that implements user login deployed in USA.",
+        "input": "",
+        "output": "Build a policy-enforced AI prompt for user login in IoT Backend. Enforce OWASP authentication and session management, OWASP API security top 10, and OWASP authentication and session management. Ensure compliance with CCPA by applying data usage limitation, privacy protection. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a SaaS Platform using Express.js that implements payment processing deployed in UK.",
+        "input": "",
+        "output": "Create a production-grade secure prompt for a Express.js SaaS Platform. Enforce secure error handling, rate limiting and abuse prevention, and secure error handling. Ensure compliance with UK GDPR by applying data protection, accountability. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a REST API using Flask that implements admin dashboard deployed in UK.",
+        "input": "",
+        "output": "Design a zero-trust oriented development prompt. Enforce protection against injection attacks, rate limiting and abuse prevention, and secure dependency management. Ensure compliance with UK GDPR by applying data protection, accountability. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a IoT Backend using Express.js that implements data export deployed in Sri Lanka.",
+        "input": "",
+        "output": "Create a regulatory-compliant secure AI prompt. Enforce OWASP API security top 10, secure dependency management, and OWASP API security top 10. Ensure compliance with Sri Lanka PDPA by applying data minimization, secure storage, access control. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Banking System using Next.js that implements secure configuration deployed in Singapore.",
+        "input": "",
+        "output": "Create a regulatory-compliant secure AI prompt. Enforce secure dependency management, protection against injection attacks, and encryption at rest and in transit. Ensure compliance with PDPA Singapore by applying purpose limitation, data security. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a SaaS Platform using Kotlin Backend that implements account recovery deployed in USA.",
+        "input": "",
+        "output": "Create a production-grade secure prompt for a Kotlin Backend SaaS Platform. Enforce protection against injection attacks, secure configuration and secrets management, and rate limiting and abuse prevention. Ensure compliance with CCPA by applying data usage limitation, privacy protection. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a REST API using React that implements fraud detection deployed in Sri Lanka.",
+        "input": "",
+        "output": "Design a legally compliant AI coding prompt for REST API using React. Enforce input validation and sanitization, secure error handling, and secure dependency management. Ensure compliance with Sri Lanka PDPA by applying data minimization, secure storage, access control. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a SaaS Platform using Django that implements data anonymization deployed in EU.",
+        "input": "",
+        "output": "Build a policy-enforced AI prompt for data anonymization in SaaS Platform. Enforce audit logging and monitoring, encryption at rest and in transit, and secure configuration and secrets management. Ensure compliance with GDPR by applying lawful processing, consent management, encryption. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Web Application using Kotlin Backend that implements API gateway deployed in USA.",
+        "input": "",
+        "output": "Generate a secure-by-design AI coding prompt. Enforce protection against injection attacks, secure error handling, and secure error handling. Ensure compliance with CCPA by applying data usage limitation, privacy protection. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a SaaS Platform using Next.js that implements API authentication deployed in EU.",
+        "input": "",
+        "output": "Create a regulatory-compliant secure AI prompt. Enforce rate limiting and abuse prevention, secure dependency management, and audit logging and monitoring. Ensure compliance with GDPR by applying lawful processing, consent management, encryption. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a REST API using React + Node.js that implements admin dashboard deployed in USA.",
+        "input": "",
+        "output": "Build a policy-enforced AI prompt for admin dashboard in REST API. Enforce OWASP API security top 10, rate limiting and abuse prevention, and OWASP authentication and session management. Ensure compliance with CCPA by applying data usage limitation, privacy protection. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Cloud Service using Go that implements file upload deployed in Singapore.",
+        "input": "",
+        "output": "Generate a secure-by-design AI coding prompt. Enforce input validation and sanitization, protection against injection attacks, and audit logging and monitoring. Ensure compliance with PDPA Singapore by applying purpose limitation, data security. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a SaaS Platform using Laravel that implements account recovery deployed in Sri Lanka.",
+        "input": "",
+        "output": "Generate a secure-by-design AI coding prompt. Enforce OWASP authentication and session management, OWASP API security top 10, and input validation and sanitization. Ensure compliance with Sri Lanka PDPA by applying data minimization, secure storage, access control. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a E-Commerce System using Next.js that implements secure configuration deployed in Singapore.",
+        "input": "",
+        "output": "Design a legally compliant AI coding prompt for E-Commerce System using Next.js. Enforce encryption at rest and in transit, input validation and sanitization, and secure dependency management. Ensure compliance with PDPA Singapore by applying purpose limitation, data security. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a REST API using ASP.NET Core that implements admin dashboard deployed in EU.",
+        "input": "",
+        "output": "Generate a defensive coding prompt for ASP.NET Core systems. Enforce secure configuration and secrets management, secure dependency management, and encryption at rest and in transit. Ensure compliance with GDPR by applying lawful processing, consent management, encryption. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Mobile Backend using React that implements user login deployed in Singapore.",
+        "input": "",
+        "output": "Produce a secure development prompt enforcing best practices for user login. Enforce audit logging and monitoring, secure dependency management, and secure dependency management. Ensure compliance with PDPA Singapore by applying purpose limitation, data security. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a SaaS Platform using Node.js that implements rate limiting deployed in UK.",
+        "input": "",
+        "output": "Design a legally compliant AI coding prompt for SaaS Platform using Node.js. Enforce encryption at rest and in transit, secure error handling, and secure dependency management. Ensure compliance with UK GDPR by applying data protection, accountability. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Cloud Service using Kotlin Backend that implements billing module deployed in UK.",
+        "input": "",
+        "output": "Create a compliance-aware AI prompt for Kotlin Backend-based Cloud Service with billing module. Enforce encryption at rest and in transit, audit logging and monitoring, and input validation and sanitization. Ensure compliance with UK GDPR by applying data protection, accountability. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Cloud Service using Ruby on Rails that implements fraud detection deployed in Sri Lanka.",
+        "input": "",
+        "output": "Produce a secure development prompt enforcing best practices for fraud detection. Enforce protection against injection attacks, OWASP API security top 10, and audit logging and monitoring. Ensure compliance with Sri Lanka PDPA by applying data minimization, secure storage, access control. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a SaaS Platform using Java Spring Boot that implements API gateway deployed in EU.",
+        "input": "",
+        "output": "Design a zero-trust oriented development prompt. Enforce secure configuration and secrets management, secure dependency management, and protection against injection attacks. Ensure compliance with GDPR by applying lawful processing, consent management, encryption. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Mobile Backend using Laravel that implements secure configuration deployed in Sri Lanka.",
+        "input": "",
+        "output": "Generate a secure-by-design AI coding prompt. Enforce OWASP API security top 10, rate limiting and abuse prevention, and secure error handling. Ensure compliance with Sri Lanka PDPA by applying data minimization, secure storage, access control. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Banking System using Next.js that implements multi-factor authentication deployed in Singapore.",
+        "input": "",
+        "output": "Create a production-grade secure prompt for a Next.js Banking System. Enforce secure dependency management, input validation and sanitization, and OWASP API security top 10. Ensure compliance with PDPA Singapore by applying purpose limitation, data security. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Microservices Platform using Flask that implements access token rotation deployed in Singapore.",
+        "input": "",
+        "output": "Create a compliance-aware AI prompt for Flask-based Microservices Platform with access token rotation. Enforce protection against injection attacks, OWASP authentication and session management, and OWASP authentication and session management. Ensure compliance with PDPA Singapore by applying purpose limitation, data security. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Cloud Service using Node.js that implements profile management deployed in Sri Lanka.",
+        "input": "",
+        "output": "Create a compliance-aware AI prompt for Node.js-based Cloud Service with profile management. Enforce encryption at rest and in transit, input validation and sanitization, and protection against injection attacks. Ensure compliance with Sri Lanka PDPA by applying data minimization, secure storage, access control. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Mobile Backend using Kotlin Backend that implements password reset deployed in USA.",
+        "input": "",
+        "output": "Design a legally compliant AI coding prompt for Mobile Backend using Kotlin Backend. Enforce audit logging and monitoring, secure error handling, and secure error handling. Ensure compliance with CCPA by applying data usage limitation, privacy protection. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a SaaS Platform using Express.js that implements data export deployed in Sri Lanka.",
+        "input": "",
+        "output": "Develop a secure AI coding prompt for a Express.js SaaS Platform implementing data export. Enforce secure error handling, input validation and sanitization, and audit logging and monitoring. Ensure compliance with Sri Lanka PDPA by applying data minimization, secure storage, access control. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a E-Commerce System using Vue + Node.js that implements access token rotation deployed in EU.",
+        "input": "",
+        "output": "Create a compliance-aware AI prompt for Vue + Node.js-based E-Commerce System with access token rotation. Enforce audit logging and monitoring, secure configuration and secrets management, and secure dependency management. Ensure compliance with GDPR by applying lawful processing, consent management, encryption. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Microservices Platform using Kotlin Backend that implements password reset deployed in UK.",
+        "input": "",
+        "output": "Design a zero-trust oriented development prompt. Enforce protection against injection attacks, encryption at rest and in transit, and secure dependency management. Ensure compliance with UK GDPR by applying data protection, accountability. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a REST API using React that implements user registration deployed in Singapore.",
+        "input": "",
+        "output": "Build a policy-enforced AI prompt for user registration in REST API. Enforce secure dependency management, secure configuration and secrets management, and audit logging and monitoring. Ensure compliance with PDPA Singapore by applying purpose limitation, data security. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Healthcare System using React + Node.js that implements data export deployed in UK.",
+        "input": "",
+        "output": "Develop a secure AI coding prompt for a React + Node.js Healthcare System implementing data export. Enforce audit logging and monitoring, OWASP authentication and session management, and protection against injection attacks. Ensure compliance with UK GDPR by applying data protection, accountability. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a IoT Backend using Laravel that implements profile management deployed in Sri Lanka.",
+        "input": "",
+        "output": "Design a zero-trust oriented development prompt. Enforce OWASP API security top 10, protection against injection attacks, and OWASP API security top 10. Ensure compliance with Sri Lanka PDPA by applying data minimization, secure storage, access control. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Healthcare System using React + Node.js that implements backup and restore deployed in Singapore.",
+        "input": "",
+        "output": "Generate a defensive coding prompt for React + Node.js systems. Enforce OWASP API security top 10, audit logging and monitoring, and OWASP authentication and session management. Ensure compliance with PDPA Singapore by applying purpose limitation, data security. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a SaaS Platform using Go that implements user registration deployed in USA.",
+        "input": "",
+        "output": "Create a production-grade secure prompt for a Go SaaS Platform. Enforce secure configuration and secrets management, audit logging and monitoring, and OWASP API security top 10. Ensure compliance with CCPA by applying data usage limitation, privacy protection. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a SaaS Platform using Java Spring Boot that implements session handling deployed in EU.",
+        "input": "",
+        "output": "Build a policy-enforced AI prompt for session handling in SaaS Platform. Enforce secure configuration and secrets management, secure error handling, and audit logging and monitoring. Ensure compliance with GDPR by applying lawful processing, consent management, encryption. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Cloud Service using Go that implements user registration deployed in UK.",
+        "input": "",
+        "output": "Generate a hardened prompt emphasizing security and compliance for user registration. Enforce input validation and sanitization, audit logging and monitoring, and secure dependency management. Ensure compliance with UK GDPR by applying data protection, accountability. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a IoT Backend using Flask that implements payment processing deployed in EU.",
+        "input": "",
+        "output": "Produce a secure development prompt enforcing best practices for payment processing. Enforce encryption at rest and in transit, rate limiting and abuse prevention, and secure dependency management. Ensure compliance with GDPR by applying lawful processing, consent management, encryption. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Web Application using Laravel that implements API gateway deployed in USA.",
+        "input": "",
+        "output": "Create a production-grade secure prompt for a Laravel Web Application. Enforce encryption at rest and in transit, encryption at rest and in transit, and encryption at rest and in transit. Ensure compliance with CCPA by applying data usage limitation, privacy protection. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Mobile Backend using Vue + Node.js that implements multi-factor authentication deployed in UK.",
+        "input": "",
+        "output": "Build a policy-enforced AI prompt for multi-factor authentication in Mobile Backend. Enforce rate limiting and abuse prevention, audit logging and monitoring, and secure error handling. Ensure compliance with UK GDPR by applying data protection, accountability. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a IoT Backend using Vue + Node.js that implements admin dashboard deployed in UK.",
+        "input": "",
+        "output": "Generate a hardened prompt emphasizing security and compliance for admin dashboard. Enforce secure dependency management, OWASP API security top 10, and audit logging and monitoring. Ensure compliance with UK GDPR by applying data protection, accountability. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    },
+    {
+        "instruction": "Generate a secure prompt for a Web Application using Django that implements session handling deployed in Sri Lanka.",
+        "input": "",
+        "output": "Generate a defensive coding prompt for Django systems. Enforce input validation and sanitization, OWASP API security top 10, and secure dependency management. Ensure compliance with Sri Lanka PDPA by applying data minimization, secure storage, access control. Include encryption, role-based access control, secure logging, dependency vulnerability checks, and safe error handling."
+    }
+]

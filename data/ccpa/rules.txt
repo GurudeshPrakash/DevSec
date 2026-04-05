@@ -1,0 +1,3 @@
+The California Consumer Privacy Act (CCPA) requires businesses to provide consumers with notices regarding the categories of personal information collected, the purposes for which such information will be used, and the categories of third parties to whom the information is disclosed. Systems must implement clear opt-out mechanisms and data deletion flows.
+
+(Extrapolated for DevSec RAG test dataset.)

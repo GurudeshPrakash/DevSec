@@ -1,0 +1,3 @@
+MITRE ATT&CK framework highlights common attack vectors such as Initial Access via Phishing, Execution via Command-Line Interface, and Exfiltration Over Alternative Protocol. Defenses must include multi-factor authentication, endpoint detection and response (EDR), network segmentation, and strict API rate limiting to prevent credential stuffing.
+
+(Extrapolated for DevSec RAG test dataset.)

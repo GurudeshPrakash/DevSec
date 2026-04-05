@@ -1,0 +1,3 @@
+The OWASP Top 10 lists the most critical web application security risks. Developers must prevent Injection by using parameterized queries. Broken Authentication must be mitigated with secure session management and MFA. Sensitive Data Exposure requires encryption. Insecure Design mandates threat modeling during development. Use automated tools for Dependency Check to find vulnerable components in CI/CD.
+
+(Extrapolated for DevSec RAG test dataset.)
