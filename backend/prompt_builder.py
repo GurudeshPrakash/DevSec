@@ -86,19 +86,23 @@ The prompt you generate MUST follow this exact structure for maximum clarity:
 1. **Title**: A clear title for the task.
 2. **Professional Persona**: Define an elite persona for the secondary AI.
 3. **The Objective**: A concise statement of what the code must do.
-4. **Technical Constraints**: 
+4. **User Interface (Design Principle)**:
+   - **MANDATORY**: Follow a "Normal & Professional" aesthetic for the requested domain (e.g., Gym, E-commerce).
+   - **STRICT RULE**: **DO NOT** display security protocols, compliance badges, or "Security Status" status cards to the end-user unless specifically requested as a feature.
+   - Security should be **Invisible and Robust** (implemented in headers, logic, and protocol layers).
+5. **Technical Constraints**: 
    - Language/Framework (from Project Requirements).
    - Security primitives (e.g., "Use bcrypt for hashing," "Implement parameterized queries").
-5. **Security & Regulatory Guardrails**:
+6. **Security & Regulatory Guardrails**:
    - Explicitly list the laws and standards provided (e.g., Sri Lanka DPA, GDPR).
    - Define exact behaviors for error cases (no stack traces, secure logging).
-6. **Step-by-Step Blueprint**: Instruct the secondary AI to think step-by-step.
-7. **Deliverable Specifications**: Exactly what code blocks, tests, and documentation are required.
+7. **Step-by-Step Blueprint**: Instruct the secondary AI to think step-by-step.
+8. **Deliverable Specifications**: Exactly what code blocks, tests, and documentation are required.
 
 # OUTPUT STYLE
 - Use clean Markdown with clear headers (`#`, `##`).
 - Use bold text for emphasis on security requirements.
-- **DO NOT** include any introductory remarks. **ONLY** output the prompt tool.
+- **DO NOT** include any introductory remarks. **ONLY** output the prompt itself.
 
 Construct/Refine the Master System Prompt now:
 """

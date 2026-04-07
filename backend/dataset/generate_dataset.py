@@ -1,7 +1,12 @@
 import json
 import random
 
-project_types = ["Web", "Mobile", "API", "Desktop"]
+project_types = [
+    "Web Application", "REST API", "Mobile Backend",
+    "Cloud Service", "Microservices Platform",
+    "E-Commerce System", "Healthcare System",
+    "Banking System", "IoT Backend", "SaaS Platform"
+]
 tech_stacks = ["React", "Node.js", "Django", "Java", "Python/FastAPI", "Ruby on Rails", "Go", "Vue.js", "Angular", "Spring Boot"]
 features = ["login", "payment gateway", "profile management", "document upload", "messaging system", "dashboard", "search functionality", "checkout", "shopping cart", "admin panel"]
 countries = ["Sri Lanka", "EU", "USA", "UK", "Canada", "Australia", "India", "Singapore"]

@@ -17,7 +17,7 @@ function App() {
   const [authFormData, setAuthFormData] = useState({ username: '', email: '', password: '' });
 
   // Form State
-  const [projectType, setProjectType] = useState('Web');
+  const [projectType, setProjectType] = useState('Web Application');
   const [techStack, setTechStack] = useState('React');
   const [country, setCountry] = useState('USA');
   const [feature, setFeature] = useState('');
@@ -38,19 +38,19 @@ function App() {
   const fetchUserChats = async (token) => {
     try {
         const config = { headers: { Authorization: `Bearer ${token}` } };
-        const { data } = await axios.get('http://127.0.0.1:5000/api/chats', config);
+        const { data } = await axios.get('http://localhost:5000/api/chats', config);
         if (data.length > 0) {
             setChats(data.map(c => ({
                 id: c._id,
                 title: c.title,
                 messages: c.messages,
-                projectType: c.projectConfig?.projectType || 'Web',
+                projectType: c.projectConfig?.projectType || 'Web Application',
                 techStack: c.projectConfig?.techStack || 'React',
                 country: c.projectConfig?.country || 'USA',
                 timestamp: c.updatedAt
             })));
             setActiveChatId(data[0]._id);
-            setProjectType(data[0].projectConfig?.projectType || 'Web');
+            setProjectType(data[0].projectConfig?.projectType || 'Web Application');
             setTechStack(data[0].projectConfig?.techStack || 'React');
             setCountry(data[0].projectConfig?.country || 'USA');
         } else {
@@ -65,7 +65,7 @@ function App() {
     e.preventDefault();
     const endpoint = authMode === 'login' ? 'login' : 'signup';
     try {
-        const { data } = await axios.post(`http://127.0.0.1:5000/api/auth/${endpoint}`, authFormData);
+        const { data } = await axios.post(`http://localhost:5000/api/auth/${endpoint}`, authFormData);
         setUser(data);
         localStorage.setItem('devsec_user', JSON.stringify(data));
         localStorage.setItem('devsec_token', data.token);
@@ -90,14 +90,14 @@ function App() {
       id: newId,
       title: 'New Secure Project',
       messages: [],
-      projectType: 'Web',
+      projectType: 'Web Application',
       techStack: 'React',
       country: 'USA',
       timestamp: new Date().toISOString()
     };
     setChats(prev => [newChat, ...prev]);
     setActiveChatId(newId);
-    setProjectType('Web');
+    setProjectType('Web Application');
     setTechStack('React');
     setCountry('USA');
     setFeature('');
@@ -107,7 +107,7 @@ function App() {
     const selected = chats.find(c => c.id === id);
     if (selected) {
       setActiveChatId(id);
-      setProjectType(selected.projectType || 'Web');
+      setProjectType(selected.projectType || 'Web Application');
       setTechStack(selected.techStack || 'React');
       setCountry(selected.country || 'USA');
       setFeature('');
@@ -120,7 +120,7 @@ function App() {
       try {
           const token = localStorage.getItem('devsec_token');
           if (token && id.length === 24) { // Only delete from DB if it has a real ID
-              await axios.delete(`http://127.0.0.1:5000/api/chats/${id}`, {
+              await axios.delete(`http://localhost:5000/api/chats/${id}`, {
                   headers: { Authorization: `Bearer ${token}` }
               });
           }
@@ -185,9 +185,10 @@ function App() {
     }
     
     setIsLoading(true);
+    setFeature('');
 
     try {
-      const response = await axios.post('http://127.0.0.1:8000/generate', {
+      const response = await axios.post('http://localhost:8000/generate', {
         project_type: projectType,
         tech_stack: techStack,
         feature: feature,
@@ -211,7 +212,7 @@ function App() {
         if (token) {
           const current = updated.find(c => c.id === activeChatId);
           if (current) {
-            axios.post('http://127.0.0.1:5000/api/chats', {
+            axios.post('http://localhost:5000/api/chats', {
               id: activeChatId,
               title: current.title,
               messages: current.messages,
@@ -229,10 +230,17 @@ function App() {
         return updated;
       });
 
-      setFeature('');
     } catch (error) {
       console.error('Submission error:', error);
-      const errorMsg = { role: 'assistant', content: 'Connection failed. Verify API status at :8000.' };
+      let errorMessage = 'Connection failed. Verify API status at :8000.';
+      
+      if (error.code === 'ERR_NETWORK') {
+        errorMessage = 'Network Error: Cannot reach the backend. If you just saved a file, the model might be reloading (this takes ~60s).';
+      } else if (error.response?.status === 503) {
+        errorMessage = 'Model is still loading. Please wait 1-2 minutes and try again.';
+      }
+      
+      const errorMsg = { role: 'assistant', content: errorMessage };
       setChats(prev => prev.map(chat => 
         chat.id === activeChatId ? { ...chat, messages: [...chat.messages, errorMsg] } : chat
       ));
@@ -342,10 +350,16 @@ function App() {
           <div className="control-group">
             <label>Project Type</label>
             <select value={projectType} onChange={(e) => setProjectType(e.target.value)}>
-              <option>Web</option>
-              <option>Mobile</option>
-              <option>API</option>
-              <option>Desktop</option>
+              <option>Web Application</option>
+              <option>REST API</option>
+              <option>Mobile Backend</option>
+              <option>Cloud Service</option>
+              <option>Microservices Platform</option>
+              <option>E-Commerce System</option>
+              <option>Healthcare System</option>
+              <option>Banking System</option>
+              <option>IoT Backend</option>
+              <option>SaaS Platform</option>
             </select>
           </div>
 

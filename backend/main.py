@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import torch
@@ -13,9 +14,25 @@ from prompt_builder import build_prompt
 
 print("Starting DevSec API...")
 
-app = FastAPI()
+from contextlib import asynccontextmanager
 
-# Enable CORS
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    global model, tokenizer
+    print("Pre-loading models...")
+    try:
+        # Load models in lifespan to ensure they are ready before the first request
+        model, tokenizer = load_model()
+        print("Models loaded successfully.")
+    except Exception as e:
+        print(f"Error loading models on startup: {str(e)}")
+    yield
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
+app = FastAPI(lifespan=lifespan)
+
+# Enable CORS for all
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -23,6 +40,14 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.get("/health")
+def health_check():
+    return {
+        "status": "ok", 
+        "model_loaded": model is not None, 
+        "device": str(next(model.parameters()).device) if model else "None"
+    }
 
 model = None
 tokenizer = None
@@ -39,11 +64,14 @@ class ProjectInput(BaseModel):
 
 
 @app.post("/generate")
-def generate(data: ProjectInput):
+async def generate(data: ProjectInput):
     global model, tokenizer
 
     if model is None:
-        model, tokenizer = load_model()
+        return JSONResponse(
+            status_code=503,
+            content={"error": "Model still loading. Please wait a moment."}
+        )
 
     user_context = f"""
 ### Project Overview
@@ -59,7 +87,8 @@ def generate(data: ProjectInput):
 
     final_prompt = build_prompt(user_context, rag_context, data.history)
 
-    inputs = tokenizer(final_prompt, return_tensors="pt").to("cuda")
+    device = next(model.parameters()).device
+    inputs = tokenizer(final_prompt, return_tensors="pt").to(device)
 
     with torch.no_grad():
         outputs = model.generate(
