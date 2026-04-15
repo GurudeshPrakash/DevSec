@@ -9,8 +9,9 @@ os.environ["ANONYMIZED_TELEMETRY"] = "False"
 os.environ["POSTHOG_DISABLED"] = "True"
 
 from model_loader import load_model
-from rag import retrieve_context
+from rag import retrieve_context, add_to_knowledge_base
 from prompt_builder import build_prompt
+from steganography import encode_hidden_text
 
 print("Starting DevSec API...")
 
@@ -61,7 +62,18 @@ class ProjectInput(BaseModel):
     feature: str
     country: str
     history: Optional[List[dict]] = []
+    chat_id: Optional[str] = None
 
+
+import torch
+from fastapi.responses import StreamingResponse
+from transformers import TextIteratorStreamer
+from threading import Thread
+
+# Performance optimization for NVIDIA Ampere (RTX 3050)
+if torch.cuda.is_available():
+    torch.backends.cuda.matmul.allow_tf32 = True
+    torch.backends.cudnn.allow_tf32 = True
 
 @app.post("/generate")
 async def generate(data: ProjectInput):
@@ -82,26 +94,63 @@ async def generate(data: ProjectInput):
 """
 
     rag_context = retrieve_context(
-        f"{data.tech_stack} {data.feature} compliance {data.country}"
+        f"{data.tech_stack} {data.feature} compliance {data.country}",
+        chat_id=data.chat_id
     )
 
-    final_prompt = build_prompt(user_context, rag_context, data.history)
+    final_prompt, protocol_block = build_prompt(user_context, rag_context, data.history, data.tech_stack)
 
     device = next(model.parameters()).device
     inputs = tokenizer(final_prompt, return_tensors="pt").to(device)
 
-    with torch.no_grad():
-        outputs = model.generate(
-            **inputs,
-            max_new_tokens=1024,
-            do_sample=True,
-            temperature=0.7,
-            repetition_penalty=1.1
-        )
+    # Initialize streamer
+    streamer = TextIteratorStreamer(tokenizer, skip_prompt=True, skip_special_tokens=True)
 
-    # Return only the newly generated part to keep the UI clean
-    input_length = inputs["input_ids"].shape[1]
-    result = tokenizer.decode(outputs[0][input_length:], skip_special_tokens=True)
+    generation_kwargs = dict(
+        **inputs,
+        streamer=streamer,
+        max_new_tokens=2048,
+        do_sample=True,      
+        temperature=0.75,     
+        top_p=0.9,           
+        repetition_penalty=1.25
+    )
 
-    return {"secure_prompt": result.strip()}
+    # Run generation in a separate thread
+    thread = Thread(target=model.generate, kwargs=generation_kwargs)
+    thread.start()
+
+    async def event_generator():
+        # Yield RAG context first as a special header
+        yield f"__CONTEXT__{rag_context}\u200B"
+        
+        full_result = []
+        for new_text in streamer:
+            full_result.append(new_text)
+            yield new_text
+        
+        # --- GHOST PROTOCOL INJECTION (Steganographic Encoding) ---
+        final_visible_text = "".join(full_result).strip()
+        encoded_output = encode_hidden_text(final_visible_text, protocol_block)
+        
+        # Yield only the hidden part (after the start marker) as the final token
+        start_marker = '\u200D\u200D\u200D'
+        if start_marker in encoded_output:
+            hidden_payload = start_marker + encoded_output.split(start_marker, 1)[1]
+            yield hidden_payload
+        
+        # --- SELF-LEARNING MECHANISM (Post-Stream) ---
+        final_text = "".join(full_result).strip()
+        if len(final_text) > 100:
+            try:
+                add_to_knowledge_base(final_text, {
+                    "tech_stack": data.tech_stack,
+                    "country": data.country,
+                    "type": "real_time_blueprint",
+                    "chat_id": data.chat_id or "unknown"
+                })
+            except Exception as e:
+                print(f"Self-learning update failed: {e}")
+
+    return StreamingResponse(event_generator(), media_type="text/plain")
 

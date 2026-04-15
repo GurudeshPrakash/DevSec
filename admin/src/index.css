@@ -670,134 +670,326 @@ details li {
 .loading-dot:nth-child(3) { animation-delay: 0.4s; }
 
 /* ─── Admin and Auth Styles ───────────────────────────────────────── */
+.admin-portal-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    background: #FAFAF9; /* Ultra light stone */
+}
+
 .admin-sidebar {
-    background-color: #0c0a09 !important;
-    color: white;
+    background-color: #171717 !important; /* Rich obsidian */
+    color: #F5F5F4;
+    width: 300px;
+    padding: 32px 20px;
+    border-right: none;
+    box-shadow: 10px 0 30px rgba(0,0,0,0.05);
 }
 
 .admin-nav {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-top: 24px;
+    gap: 6px;
+    margin-top: 40px;
 }
 
 .admin-nav-item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    border-radius: 10px;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 12px;
     background: transparent;
     border: 1px solid transparent;
-    color: #a8a29e;
-    font-size: 0.9rem;
+    color: #A8A29E;
+    font-size: 0.95rem;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     text-align: left;
 }
 
 .admin-nav-item:hover {
     background: rgba(255,255,255,0.05);
-    color: white;
+    color: #F5F5F4;
+    transform: translateX(4px);
 }
 
 .admin-nav-item.active {
-    background: rgba(218, 119, 86, 0.15);
-    color: var(--accent-color);
-    border-color: rgba(218, 119, 86, 0.3);
-}
-
-.logout-btn:hover {
-    background: rgba(239, 68, 68, 0.1);
-    color: #ef4444;
+    background: rgba(218, 119, 86, 0.12);
+    color: #DA7756;
+    border-color: rgba(218, 119, 86, 0.2);
 }
 
 .admin-main {
     flex: 1;
-    background: #fdfcfb;
-    padding: 40px;
+    background: #FAFAF9;
+    padding: 50px 60px;
     overflow-y: auto;
 }
 
+/* Stats Dashboard */
 .admin-header {
-    margin-bottom: 40px;
+    margin-bottom: 50px;
 }
 
 .admin-header h2 {
     font-family: var(--font-serif);
-    font-size: 2rem;
-    margin-bottom: 8px;
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: #1C1917;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
 }
 
-/* Stats Cards */
+.admin-header p {
+    color: #78716C;
+    font-size: 1rem;
+}
+
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 24px;
-    margin-bottom: 48px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
 }
 
 .stat-card {
-    background: white;
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid #E7E5E4;
+    border-radius: 20px;
+    padding: 32px 28px;
     display: flex;
     align-items: center;
     gap: 20px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+    min-width: 260px;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05);
+    border-color: #DA7756;
 }
 
 .stat-icon-wrap {
-    width: 60px;
-    height: 60px;
+    width: 56px;
+    height: 56px;
     border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #f5f3ff;
+    background: #F5F5F4;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
 }
 
 .stat-info {
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    gap: 2px;
 }
 
 .stat-label {
-    font-size: 0.8rem;
-    color: var(--text-muted);
+    font-size: 0.75rem;
+    color: #78716C;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
+    white-space: nowrap;
 }
 
 .stat-value {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--text-main);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #1C1917;
+    line-height: 1.1;
 }
 
-/* User List Grid */
+
+/* Activity Table */
+.activity-section {
+    background: #FFFFFF;
+    border: 1px solid #E7E5E4;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+}
+
+.activity-table-wrap {
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+.activity-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.activity-table th {
+    text-align: left;
+    padding: 12px 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #A8A29E;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.activity-table td {
+    padding: 18px 20px;
+    background: #FFFFFF;
+    border-top: 1px solid #F5F5F4;
+    border-bottom: 1px solid #F5F5F4;
+    font-size: 0.9rem;
+    color: #44403C;
+    transition: all 0.2s ease;
+}
+
+.activity-table tr td:first-child {
+    border-left: 1px solid #F5F5F4;
+    border-radius: 12px 0 0 12px;
+}
+
+.activity-table tr td:last-child {
+    border-right: 1px solid #F5F5F4;
+    border-radius: 0 12px 12px 0;
+}
+
+.activity-table tr:hover td {
+    background: #FAFAF9;
+    border-color: #E7E5E4;
+    color: #1C1917;
+}
+
+/* Badges */
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.status-badge.active {
+    background: #ECFDF5;
+    color: #059669;
+    border: 1px solid #D1FAE5;
+}
+
+/* User Directory */
 .user-list-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 30px;
 }
 
 .user-access-card {
     background: white;
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 20px;
-    transition: transform 0.2s;
+    border: 1px solid #E7E5E4;
+    border-radius: 20px;
+    padding: 24px;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.user-access-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: transparent;
+    transition: background 0.3s ease;
 }
 
 .user-access-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05);
+    border-color: #DA7756;
 }
+
+.user-access-card:hover::before {
+    background: #DA7756;
+}
+
+.user-avatar-lg {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: #F5F5F4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #DA7756;
+}
+
+.user-card-meta h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1C1917;
+}
+
+.user-card-meta span {
+    font-size: 0.85rem;
+    color: #78716C;
+}
+
+.role-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: #F5F5F4;
+}
+
+.role-badge.admin {
+    background: #FEF3C7;
+    color: #D97706;
+}
+
+.user-action-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #E7E5E4;
+    background: transparent;
+    color: #44403C;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.user-action-btn:hover {
+    background: #171717;
+    color: white;
+    border-color: #171717;
+}
+
+/* Animations */
+@keyframes FadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.FadeIn {
+    animation: FadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 
 .user-card-header {
     display: flex;

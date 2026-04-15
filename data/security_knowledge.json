@@ -1,0 +1,117 @@
+[
+  {
+    "category": "Authentication",
+    "feature": "User Login & MFA",
+    "rules": [
+      {
+        "standard": "OWASP",
+        "guideline": "MASVS-AUTH",
+        "detail": "Enforce multi-factor authentication for all administrative and user sessions."
+      },
+      {
+        "standard": "Sri Lanka PDPA",
+        "guideline": "No. 9 of 2022",
+        "detail": "Implement secure authentication to prevent unauthorized access to personal data."
+      }
+    ],
+    "best_practices": [
+      "Use Bcrypt or Argon2 for password hashing.",
+      "Implement logarithmic delay for failed attempts.",
+      "Never store plain text passwords."
+    ],
+    "tech_stack": ["React", "Node.js", "FastAPI", "Express"],
+    "jurisdictions": ["Sri Lanka", "Global"]
+  },
+  {
+    "category": "Data Privacy",
+    "feature": "User Registration",
+    "rules": [
+      {
+        "standard": "GDPR",
+        "guideline": "Article 15",
+        "detail": "Ensure users can request a copy of their personal data (Right of Access)."
+      },
+      {
+        "standard": "India DPDP",
+        "guideline": "Act 2023",
+        "detail": "Data must be processed for a lawful purpose with explicit, informed consent."
+      }
+    ],
+    "best_practices": [
+      "Minimize data collection to only what is necessary.",
+      "Provide clear privacy notices at the point of collection.",
+      "Automate data deletion requests (Right to be Forgotten)."
+    ],
+    "tech_stack": ["React", "Django", "Next.js"],
+    "jurisdictions": ["EU", "India", "UK"]
+  },
+  {
+    "category": "Financial Security",
+    "feature": "Payment Processing",
+    "rules": [
+      {
+        "standard": "PCI DSS",
+        "guideline": "Requirement 3",
+        "detail": "Protect stored cardholder data with industry-standard encryption."
+      },
+      {
+        "standard": "Singapore PDPA",
+        "guideline": "Financial Sector",
+        "detail": "Strict access control and audit logging for all transaction processing systems."
+      }
+    ],
+    "best_practices": [
+      "Never store CVV numbers.",
+      "Use tokenization (like Stripe/Square) to avoid handling raw card data.",
+      "Implement anti-fraud rate limiting on checkout endpoints."
+    ],
+    "tech_stack": ["Node.js", "Java Spring Boot", "Express"],
+    "jurisdictions": ["Global", "Singapore", "USA"]
+  },
+  {
+    "category": "File Management",
+    "feature": "File Upload",
+    "rules": [
+      {
+        "standard": "OWASP Top 10",
+        "guideline": "A04:2021",
+        "detail": "Validate file types, limit size, and scan for malware in all user-uploaded content."
+      },
+      {
+        "standard": "NIST",
+        "guideline": "SP 800-53",
+        "detail": "Restrict upload directories and disable script execution (no-exec) on upload paths."
+      }
+    ],
+    "best_practices": [
+      "Rename files with a UUID after upload to prevent path traversal.",
+      "Store uploaded files in an isolated S3 bucket or isolated file server.",
+      "Use a Content Security Policy (CSP) to restrict file execution."
+    ],
+    "tech_stack": ["Node.js", "Flask", "Go"],
+    "jurisdictions": ["Global", "USA"]
+  },
+  {
+    "category": "Access Control",
+    "feature": "Role-Based Access Control (RBAC)",
+    "rules": [
+      {
+        "standard": "OWASP",
+        "guideline": "Broken Access Control",
+        "detail": "Deny by default; explicitly grant permissions based on the Principle of Least Privilege."
+      },
+      {
+        "standard": "GDPR",
+        "guideline": "Privacy by Design",
+        "detail": "Configure systems so that only data necessary for each specific purpose of processing is accessible."
+      }
+    ],
+    "best_practices": [
+      "Never use client-side attributes (like isAdmin: true) for security decisions.",
+      "Check permissions on the server for every single database operation.",
+      "Maintain a comprehensive audit log of all permission changes."
+    ],
+    "tech_stack": ["React", "FastAPI", "Laravel"],
+    "jurisdictions": ["Global", "EU"]
+  }
+]
