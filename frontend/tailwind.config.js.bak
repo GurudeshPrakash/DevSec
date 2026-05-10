@@ -1,0 +1,29 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        background: "#050505",
+        "cyan-glow": "#00f3ff",
+        "red-glow": "#ff2d55",
+        "green-glow": "#00ff88",
+        glass: "rgba(255, 255, 255, 0.03)",
+        "glass-border": "rgba(255, 255, 255, 0.1)",
+      },
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+      },
+      backgroundImage: {
+        'blueprint': "linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px)",
+      },
+      backgroundSize: {
+        'blueprint': '40px 40px',
+      },
+    },
+  },
+  plugins: [],
+}

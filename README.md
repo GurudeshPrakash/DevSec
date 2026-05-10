@@ -1,89 +1,97 @@
-# DevSec – A Secure Prompt Generator for Vibe Coders
+# DevSecAI – Secure Prompt Generator for Vibe Coders
 
 ## Overview
-DevSec is a comprehensive, web-based tool designed to generate SECURITY-AWARE and LEGALLY-COMPLIANT AI coding prompts for developers. This tool is built entirely on an open-source technology stack, integrating a locally fine-tuned large language model (LLM) and Retrieval-Augmented Generation (RAG). By not utilizing proprietary APIs like OpenAI, the system guarantees that all internal data, source code metadata, and queries remain isolated. 
+DevSecAI is a comprehensive, web-based architectural platform designed to generate **SECURITY-AWARE** and **LEGALLY-COMPLIANT** code blueprints for developers. Built entirely on an open-source technology stack, it integrates a locally fine-tuned large language model (Mistral-7B) with Retrieval-Augmented Generation (RAG). 
+
+By hosting the model locally, the system guarantees that all internal data, source code metadata, and user queries remain isolated in a Zero-Trust environment.
+
+### Core Features
+*   **9-Priority Architecture Generation:** Enforces strict adherence to OWASP, NIST, and regional laws (GDPR, CCPA, PDPA) for every feature requested.
+*   **Zero-Trust Authentication:** Fully decoupled User Chat and Admin Dashboard portals via secure JWT token validation.
+*   **Steganographic Output:** Injects hidden rules into generated code so external AIs (like Claude or GPT) cannot maliciously alter the security protocols if the code is copied and pasted.
+*   **Anti-Abuse Engine:** Rate limits, warns, and auto-suspends users who spam the API or attempt prompt-injection attacks.
+*   **6GB VRAM Optimized:** Backend generation pipeline explicitly tuned for consumer-grade hardware (RTX 3050 6GB) using 4-bit quantization and rigid memory budgeting.
+
+---
 
 ## Project Structure
 ```text
 devsec/
-├── backend/                  # FastAPI backend and AI pipelines
-│   ├── .env                  # Configuration keys (created locally)
-│   ├── main.py               # REST endpoints
-│   ├── rag/                  # RAG ingestion and retrieval logic
-│   │   ├── ingest.py
-│   │   ├── retrieve.py
-│   ├── model/                # AI loading and training scripts
-│   │   ├── load_model.py
-│   │   ├── train_lora.py
-│   ├── dataset/              # Dataset generation tools
-│   │   ├── generate_dataset.py
-│   │   ├── devsec_dataset.jsonl
-│   ├── requirements.txt      # Python dependencies
+├── backend/                  # AI Inference & Auth Server
+│   ├── .env                  # Configuration keys (MongoDB, JWT)
+│   ├── main.py               # FastAPI Python Server (Port 8000)
+│   ├── server.js             # Node.js Auth/DB Server (Port 5000)
+│   ├── prompt_builder.py     # Rigid 9-priority prompt engine
+│   ├── model/                # Mistral-7B loading and inference
+│   └── data/                 # Authoritative sources for RAG pipeline
 │
-├── frontend/                 # React application
-│   ├── package.json
-│   ├── src/                  # React source files (App.jsx, index.css, etc.)
+├── frontend/                 # User React Application (Port 5173)
+│   ├── src/App.jsx           # Main chat interface
 │
-├── data/                     # Authoritative sources for RAG pipeline
-│   ├── ccpa/, gdpr/, mitre/, nist/, owasp/, pdpa/
+├── admin/                    # Admin React Application (Port 5174)
+│   ├── src/Admin.jsx         # Abuse monitoring and user management
 │
-├── README.md                 # Setup and Execution Instructions
-├── DESIGN_DOC.md             # Academic Design Document (Viva Defense)
+├── USER_MANUAL.md            # Detailed guide on how to use the platform
 ```
+
+---
 
 ## Setup & Execution Instructions
 
 ### 1. Prerequisites
-- Python 3.10+
-- Node.js 18+
-- [Optional but Recommended] A GPU with CUDA support for local LoRA fine-tuning and inference.
+- **Python 3.10+**
+- **Node.js 18+**
+- **MongoDB** (Local instance or Atlas URI in `.env`)
+- **Hardware:** A GPU with CUDA support and at least 6GB VRAM.
 
-### 2. Setting up the Backend
+### 2. Setting up the Backend (Databases & Auth)
 1. Open a terminal and navigate to `backend/`.
+2. Install Node dependencies:
+   ```bash
+   npm install
+   ```
+3. Create a `.env` file in the `backend/` directory with your MongoDB URI and JWT Secret:
+   ```env
+   MONGO_URI=mongodb://localhost:27017/devsec
+   JWT_SECRET=your_super_secret_key
+   FRONTEND_URL=http://localhost:5173
+   ADMIN_URL=http://localhost:5174
+   ```
+4. Start the Node.js server (Runs on port 5000):
+   ```bash
+   npm start
+   ```
+
+### 3. Setting up the AI Inference Engine (FastAPI)
+1. Open a **second** terminal and navigate to `backend/`.
 2. Install Python dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-3. Prepare the Mock Authoritative Dataset:
-   ```bash
-   cd ../data
-   python setup_mock_data.py
-   cd ../backend
-   ```
-4. Ingest the Data into ChromaDB Vector Store:
-   ```bash
-   python rag/ingest.py
-   ```
-5. Generate the Fine-tuning Dataset (250 Samples):
-   ```bash
-   cd dataset
-   python generate_dataset.py
-   cd ..
-   ```
-6. (Optional) Run Fine-tuning process (Requires 16GB+ VRAM):
-   ```bash
-   python model/train_lora.py
-   ```
-7. Start the FastAPI server (it will use the base model initially if LoRA weights are unavailable):
+3. Start the FastAPI server. This will load Mistral-7B into VRAM (Runs on port 8000):
    ```bash
    uvicorn main:app --reload --host 0.0.0.0 --port 8000
    ```
 
-### 3. Setting up the Frontend
-1. Open a new terminal and navigate to `frontend/`.
-2. Install dependencies:
+### 4. Setting up the User Frontend
+1. Open a **third** terminal and navigate to `frontend/`.
+2. Install dependencies and start the Vite development server:
    ```bash
    npm install
-   ```
-3. Start the Vite development server:
-   ```bash
    npm run dev
    ```
-4. Access the ChatGPT-style web interface at `http://localhost:5173`. 
+3. Access the Chat Portal at `http://localhost:5173`. 
 
-## Usage
-- Open the UI.
-- Use the left sidebar to configure the `Project Type`, `Technology Stack`, and `Deployment Country`.
-- Type your feature requirement, such as "login page" or "payment integration", into the main chat box.
-- Click send.
-- The system checks ChromaDB for relevant legal/security guidelines, queries the local model (or template fallback) and responds with a deterministic, structure-adhering secure development prompt. Use the 'Copy Prompt' button to copy it to your clipboard.
+### 5. Setting up the Admin Dashboard
+1. Open a **fourth** terminal and navigate to `admin/`.
+2. Install dependencies and start the Vite development server:
+   ```bash
+   npm install
+   npm run dev
+   ```
+3. Access the Admin Dashboard at `http://localhost:5174`. 
+
+---
+
+## Further Reading
+Please see the **`USER_MANUAL.md`** file in this directory for detailed instructions on how to use the UI, configure projects, and test the abuse-protection systems.

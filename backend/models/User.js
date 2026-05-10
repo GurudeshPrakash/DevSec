@@ -6,11 +6,14 @@ const userSchema = mongoose.Schema({
         type: String,
         required: true,
         unique: true,
+        trim: true,
     },
     email: {
         type: String,
         required: true,
         unique: true,
+        lowercase: true,
+        trim: true,
     },
     password: {
         type: String,
@@ -24,6 +27,42 @@ const userSchema = mongoose.Schema({
     lastLogin: {
         type: Date,
         default: Date.now,
+    },
+    warnings: {
+        type: Number,
+        default: 0,
+    },
+    isBlocked: {
+        type: Boolean,
+        default: false,
+    },
+    blockedUntil: {
+        type: Date,
+        default: null,
+    },
+    requestCount: {
+        type: Number,
+        default: 0,
+    },
+    lastRequestTime: {
+        type: Date,
+        default: null,
+    },
+    abuseLogs: [{
+        reason: String,
+        timestamp: { type: Date, default: Date.now }
+    }],
+    lastPromptRequested: {
+        type: String,
+        default: ''
+    },
+    passwordChangedAt: {
+        type: Date,
+        default: Date.now
+    },
+    refreshToken: {
+        type: String,
+        default: ''
     }
 }, {
     timestamps: true,
@@ -32,7 +71,7 @@ const userSchema = mongoose.Schema({
 // Middleware to hash password before saving
 userSchema.pre('save', async function (next) {
     if (!this.isModified('password')) {
-        next();
+        return next();
     }
     const salt = await bcrypt.genSalt(10);
     this.password = await bcrypt.hash(this.password, salt);
