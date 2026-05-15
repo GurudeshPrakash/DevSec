@@ -31,7 +31,7 @@ from steganography import encode_hidden_text
 
 print("Starting DevSec API...")
 
-# ─────────────────────────────────────────────────────────────
+# 
 # VRAM BUDGET — RTX 3050 (6 GB)
 #
 # Model at 4-bit:    ~4.97 GB
@@ -45,7 +45,7 @@ print("Starting DevSec API...")
 #
 # Formula: MAX_INPUT_TOKENS + MAX_NEW_TOKENS <= ~4096 total tokens
 # RTX 3050 (6GB) can handle this with 4-bit quantization and expandable segments.
-# ─────────────────────────────────────────────────────────────
+# 
 MAX_INPUT_TOKENS = 2048   # Preserves full system instructions and multi-feature missions
 MAX_NEW_TOKENS   = 2048   # Allows full synthesis of code for all 10 modules
 
@@ -54,9 +54,9 @@ if torch.cuda.is_available():
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
 
-# ─────────────────────────────────────────────────────────────
+# 
 # LIFESPAN
-# ─────────────────────────────────────────────────────────────
+# 
 model = None
 tokenizer = None
 
@@ -74,9 +74,9 @@ async def lifespan(app: FastAPI):
         torch.cuda.empty_cache()
     print("Shutdown: VRAM cleared.")
 
-# ─────────────────────────────────────────────────────────────
+# 
 # APP SETUP
-# ─────────────────────────────────────────────────────────────
+# 
 app = FastAPI(lifespan=lifespan)
 
 allowed_origins = [
@@ -96,9 +96,9 @@ if os.getenv("NODE_ENV") == "production":
     from fastapi.middleware.httpsredirect import HTTPSRedirectMiddleware
     app.add_middleware(HTTPSRedirectMiddleware)
 
-# ─────────────────────────────────────────────────────────────
+# 
 # REQUEST MODEL
-# ─────────────────────────────────────────────────────────────
+# 
 class ProjectInput(BaseModel):
     project_type:     str
     tech_stack:       str
@@ -111,9 +111,9 @@ class ProjectInput(BaseModel):
     history:          Optional[List[dict]] = []
     chat_id:          Optional[str]        = None
 
-# ─────────────────────────────────────────────────────────────
+# 
 # HEALTH
-# ─────────────────────────────────────────────────────────────
+# 
 @app.get("/health")
 def health_check():
     return {
@@ -122,9 +122,9 @@ def health_check():
         "device":       str(next(model.parameters()).device) if model else "None",
     }
 
-# ─────────────────────────────────────────────────────────────
+# 
 # HELPER — Mistral chat format tokenizer
-# ─────────────────────────────────────────────────────────────
+# 
 def _build_mistral_chat_tokens(system_prompt: str, user_prompt: str, device):
     """
     Builds Mistral Instruct v0.2 chat-format token ids.
@@ -158,9 +158,9 @@ def _build_mistral_chat_tokens(system_prompt: str, user_prompt: str, device):
 
     return tokens
 
-# ─────────────────────────────────────────────────────────────
+# 
 # GENERATE ENDPOINT
-# ─────────────────────────────────────────────────────────────
+# 
 @app.post("/generate")
 async def generate(data: ProjectInput):
     global model, tokenizer

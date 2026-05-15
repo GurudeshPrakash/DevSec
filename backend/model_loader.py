@@ -24,12 +24,12 @@ def load_model():
 
     print(f"Loading 4-bit base model: {MODEL_NAME}...")
 
-    # ── Tokenizer ──────────────────────────────────────────────────────────────
+    # Tokenizer
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, use_fast=True)
     tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "left"   # Left-padding is safer for generation
 
-    # ── Compute Dtype ──────────────────────────────────────────────────────────
+    # Compute Dtype
     # bfloat16 on Ampere (RTX 30xx) is stable; float16 elsewhere
     compute_dtype = (
         torch.bfloat16
@@ -37,7 +37,7 @@ def load_model():
         else torch.float16
     )
 
-    # ── 4-bit Quantization Config ─────────────────────────────────────────────
+    # 4-bit Quantization Config
     # double_quant=True: saves ~0.4 GB VRAM by quantizing quantization constants.
     bnb_config = BitsAndBytesConfig(
         load_in_4bit=True,
@@ -47,12 +47,12 @@ def load_model():
         llm_int8_enable_fp32_cpu_offload=True  # Required for CPU offloading of quantized models
     )
 
-    # ── Hard VRAM Budget ───────────────────────────────────────────────────────
+    # Hard VRAM Budget
     # Reserve 4.2 GB for the model; overflow layers spill to CPU RAM.
     # This gives ~1.8 GB headroom for KV-cache, OS, and activations on a 6 GB card.
     max_memory = {0: "4200MiB", "cpu": "20GiB"}
 
-    # ── Attention Implementation ───────────────────────────────────────────────
+    # Attention Implementation
     # Prefer flash_attention_2 if available; fall back to sdpa (efficient built-in).
     try:
         import flash_attn
@@ -62,12 +62,12 @@ def load_model():
         attn_impl = "sdpa"
         print("[Memory] Using SDPA attention (Native PyTorch optimization).")
 
-    # ── Cap per-process VRAM fraction ─────────────────────────────────────────
+    # Cap per-process VRAM fraction
     # if torch.cuda.is_available():
     #     # Allow PyTorch to use at most 90% of the GPU for its allocator
     #     torch.cuda.set_per_process_memory_fraction(0.90, device=0)
 
-    # ── Load Base Model (Resilient Loading) ───────────────────────────────────
+    # Load Base Model (Resilient Loading)
     # We attempt local loading first to avoid HF Hub timeouts.
     loading_kwargs = dict(
         quantization_config=bnb_config,
@@ -100,7 +100,7 @@ def load_model():
             print(f"[CRITICAL] Could not load model from local or hub: {str(hub_error)}")
             raise hub_error
 
-    # ── LoRA Adapter ──────────────────────────────────────────────────────────
+    # LoRA Adapter
     if ADAPTER_PATH and os.path.exists(ADAPTER_PATH):
         print(f"Applying LoRA adapter from {ADAPTER_PATH}...")
         model = PeftModel.from_pretrained(base_model, ADAPTER_PATH)
