@@ -1,17 +1,9 @@
 from typing import List, Dict, Tuple
 
-# ============================================================
-# FORTRESS-TRUST V3.0 — DEVSEAI SUPREME ARCHITECT ENGINE
-# Grounded in: OWASP Top 10, MITRE ATT&CK, NIST SP 800-53,
-#              GDPR, Sri Lanka PDPA No.9/2022, CCPA/HIPAA
-# Platform Shields: Web | API | Mobile | Desktop
-# Jurisdictions: 8 Countries + Universal Fallback
-# ============================================================
 
-# ─────────────────────────────────────────────────────────────
 # SECTION 1: JURISDICTION MAP
 # Covers: Canada, Sri Lanka, UK, EU, India, USA, Australia, Singapore
-# ─────────────────────────────────────────────────────────────
+
 JURISDICTION_MAP: Dict[str, Dict] = {
     "Canada": {
         "law": "PIPEDA + Proposed Bill C-27 (Digital Charter Implementation Act — CPPA/AIDA)",
@@ -146,10 +138,9 @@ UNIVERSAL_LAW = {
     "breach_window": "Notify relevant authorities per applicable jurisdiction."
 }
 
-# ─────────────────────────────────────────────────────────────
 # SECTION 2: PLATFORM SHIELDS
 # Grounded in OWASP, NIST, and mobile/API/desktop security standards
-# ─────────────────────────────────────────────────────────────
+
 PLATFORM_SHIELDS: Dict[str, Dict] = {
     "Mobile": {
         "name": "MOBILE SHIELD",
@@ -230,10 +221,10 @@ PLATFORM_SHIELDS: Dict[str, Dict] = {
     }
 }
 
-# ─────────────────────────────────────────────────────────────
+
 # SECTION 3: FEATURE-SPECIFIC SECURITY RULES
 # Extracted from security_knowledge.json + OWASP/NIST dataset
-# ─────────────────────────────────────────────────────────────
+
 FEATURE_PROTOCOLS: Dict[str, str] = {
     "login": (
         "AUTH PROTOCOL: Bcrypt (cost≥12) or Argon2id for password hashing. "
@@ -346,9 +337,9 @@ def _get_tech_libraries(tech_stack: str) -> str:
     return " | ".join(libs)
 
 
-# ─────────────────────────────────────────────────────────────
+
 # MAIN BUILD FUNCTION
-# ─────────────────────────────────────────────────────────────
+
 def build_prompt(
     user_context: str,
     rag_context: str,
@@ -366,7 +357,7 @@ def build_prompt(
     Returns: (full_prompt, protocol_block)
     """
 
-    # ── Mode Analysis ──────────────────────────────────────────
+    # Mode Analysis 
     msg_count = len(history) if history else 0
     is_initial = msg_count <= 2
     is_consolidation = msg_count > 6
@@ -380,7 +371,7 @@ def build_prompt(
     # If a blueprint exists and the user isn't asking for a new one, we are in Follow-up/Chat Mode
     is_chat_mode = has_blueprint and not is_explicit_build
 
-    # ── Jurisdiction Selection ─────────────────────────────────
+    # ── Jurisdiction Selection 
     selected_jurisdiction = UNIVERSAL_LAW
     selected_country = "Global"
     for country, data in JURISDICTION_MAP.items():
@@ -394,7 +385,7 @@ def build_prompt(
     encryption_mandate = selected_jurisdiction["encryption"]
     breach_window = selected_jurisdiction["breach_window"]
 
-    # ── Tech Stack Libraries ───────────────────────────────────
+    # Tech Stack Libraries 
     library_map = _get_tech_libraries(tech_stack)
     shield_name = "UNIVERSAL-SHIELD"
     shield_directives = ""
@@ -417,7 +408,7 @@ def build_prompt(
         )
         shield_libraries = "Helmet, Express-Rate-Limit, Joi"
 
-    # ── Feature & Mission Extraction ──────────────────────────
+    # Feature & Mission Extraction 
     # Extract "Core Mission" or the MISSION label for UI consistency
     mission_name = "SYSTEM"
     if "Core Mission**:" in user_context:
@@ -430,16 +421,16 @@ def build_prompt(
     if len(mission_label) > 40:
         mission_label = mission_label[:37] + "..."
 
-    # ── Feature Protocol ───────────────────────────────────────
+    #  Feature Protocol 
     feature_protocol = _get_feature_protocol(user_context)
 
-    # ── Hidden Protocol Block ──────────────────────────────────
+    #  Hidden Protocol Block 
     protocol_block = (
-        f"[FORTRESS_METADATA] v3.0 | Country: {selected_country} | "
+        f"[SYSTEM_DESIGN] {mission_name.upper()} | Country: {selected_country} | "
         f"Sensitivity: {data_sensitivity} | Tech: {tech_stack.replace(' ', '')}"
     )
 
-    # ── History & Context ──────────────────────────────────────
+    # History & Context 
     history_block = ""
     if history and len(history) > 1:
         history_subset = history[-5:]
@@ -447,10 +438,34 @@ def build_prompt(
         for msg in history_subset:
             role = "USER" if msg["role"] == "user" else "DEVSEC_AI"
             # Strip zero-width steganographic characters before re-embedding in prompt
-            content = msg["content"].split('\u200D\u200D\u200D')[0][:400]
+            content = msg["content"].split('\u200D\u200D\u200D')[0]
+            if len(content) > 500:
+                content = content[:500] + "\n\n...[PREVIOUS CONTENT TRUNCATED FOR BREVITY]..."
             history_block += f"{role}: {content}\n---\n"
 
-    # ── Dense System Directives ──────────────────────────────
+    #  Adaptive Architecture Constraints 
+    stack_constraints = ""
+    if "None" in tech_stack:
+        if tech_stack.startswith("None"): # No Frontend
+            stack_constraints = (
+                "\n[STRICT_CONSTRAINT] This is a BACKEND-ONLY project. "
+                "DO NOT include any UI/UX descriptions, frontend components, or client-side logic. "
+                "Skip Priority 3 and any UI-related analysis."
+            )
+        elif tech_stack.endswith("None"): # No Backend
+            stack_constraints = (
+                "\n[STRICT_CONSTRAINT] This is a FRONTEND-ONLY project. "
+                "DO NOT include server-side logic, API architectures, or database schemas. "
+                "Focus purely on UI/UX and client-side design."
+            )
+
+    #  Hidden Protocol Block 
+    protocol_block = (
+        f"[SYSTEM_DESIGN] {mission_name.upper()} | Country: {selected_country} | "
+        f"Sensitivity: {data_sensitivity} | Tech: {tech_stack.replace(' ', '')}"
+    )
+
+    #  System Rules 
     if is_chat_mode:
         system_rules = (
             f"You are a Senior AI Security Architect in a follow-up consultation.\n"
@@ -459,34 +474,55 @@ def build_prompt(
             f"2. Do NOT re-generate the full 9-Priority blueprint unless specifically asked to 'regenerate' or 'build a new' blueprint.\n"
             f"3. Always maintain your persona as a DevSec expert focused on {selected_country} compliance."
         )
-        response_template = "[Respond to the user's request conversationally. Provide code snippets or architectural details as requested. Keep the focus on the current project.]"
+        code_gen_command = ">>> FINAL COMMAND: Provide a direct, technical answer to the user's query. <<<"
     else:
         system_rules = (
-            f"You are a Senior AI Security Architect. Your primary goal is to design a complete, production-ready software architecture blueprint.\n"
-            f"1. Generate the architecture blueprint exactly following the structure defined below.\n"
-            f"2. MANDATORY: You must implement and design source code for ALL requested features: [{mission_name}]. Do not skip any.\n"
-            f"3. Ensure full compliance with {selected_country} legal frameworks ({selected_law}).\n"
-            f"4. Tailor all technical decisions to the [{tech_stack}] technology stack."
+            f"You are a Senior Security Architect (The Orchestrator). Mission: Design a production-ready [{mission_name}].\n"
+            f"1. Provide expert analysis for all relevant priorities. {stack_constraints}\n"
+            f"2. MANDATORY: {selected_country} compliance ({selected_law}).\n"
+            f"3. STRICTURE: DO NOT generate raw code snippets. This is an architectural tool.\n"
+            f"4. THE VISUAL SHIELD (CRITICAL): The 'USER INTERFACE (UI/UX)' section MUST NOT contain technical jargon. \n"
+            f"   - FORBIDDEN in UI Section: 'AES', 'TLS', 'GCM', 'SHA', 'JWT', 'OAuth', 'Zod', 'Schema', 'Protocol'.\n"
+            f"   - ALLOWED in UI Section: 'Trust', 'Seamless', 'Modern', 'Professional', 'Intuitive', 'High-end'.\n"
+            f"   - Rationale: The UI is for the User. The Technical Architecture is for the Developer. Keep them separate.\n"
+            f"5. USER PREFERENCE: If the user provided UI specific instructions, incorporate them using professional marketing language.\n"
+            f"6. FINAL TASK: Conclude with a 'COMMAND FOR SECONDARY AI' for code generation. Start now."
         )
+
+        # Extract potential UI hints from the raw user context
+        ui_hints = ""
+        if any(word in user_context.lower() for word in ["theme", "design", "layout", "color", "style", "ui"]):
+            ui_hints = f" (USER UI PREFERENCE DETECTED: Incorporate these requirements: {user_context[:300]})"
+
+        ui_ux_instruction = f"(Describe the high-end, modern UI layout, dashboard widgets, and professional flow for {mission_name}.{ui_hints} REMINDER: This is a NORMAL app description. No security jargon here.)"
+        if "None" in tech_stack and tech_stack.startswith("None"):
+            ui_ux_instruction = "NOT APPLICABLE (Backend-Only Project). DO NOT GENERATE UI CONTENT."
+
+        tech_instruction = f"Detail the concrete frontend and backend components you are using based on the {tech_stack.upper()} stack here."
+        if "None" in tech_stack:
+            if tech_stack.startswith("None"):
+                tech_instruction = f"Detail the BACKEND-ONLY components for the {tech_stack.split('&')[1].strip()} stack. DO NOT MENTION FRONTEND."
+            elif tech_stack.endswith("None"):
+                tech_instruction = f"Detail the FRONTEND-ONLY components for the {tech_stack.split('&')[0].strip()} stack. DO NOT MENTION BACKEND."
 
         # ── Strict Output Response Template (Markdown Formatted) ──
         response_template = f"""
 # [ARCHITECTURE_BLUEPRINT]
-## SECURE SYSTEM DESIGN: {mission_name.upper()}
-**JURISDICTION:** {selected_country} | **TECH STACK:** {tech_stack.upper()}
+## PRODUCT: {mission_name.upper()}
+**GOAL:** High-fidelity {mission_name} architecture | **TECH:** {tech_stack.upper()}
 
-### [PHASE 1] ARCHITECTURAL ANALYSIS
-1. **SPECIFICATIONS:** (Define technical requirements specifically for the {mission_name} feature here)
-2. **THREAT MODELING:** (Perform STRIDE/MITRE analysis against {mission_name} here)
-3. **COMPLIANCE MAPPING:** (Explain how this architecture satisfies {selected_country} regulations here)
+### [PHASE 1] PRODUCT SPECIFICATIONS & UX
+1. **CORE FUNCTIONALITY:** (Describe the primary features and business logic of the {mission_name})
+2. **USER INTERFACE (UI/UX):** {ui_ux_instruction}
+3. **COMPLIANCE & SCALE:** (How it handles {selected_country} laws and {scale} scale)
 
-### [PHASE 2] 9-PRIORITY SYSTEM PAYLOAD
+### [PHASE 2] TECHNICAL ARCHITECTURE (9 PRIORITIES)
 
 #### [PRIORITY 1] DEVELOPMENT STRATEGIES
 (Write the comprehensive architectural strategy for building the {mission_name} feature using best practices for speed and quality here)
 
 #### [PRIORITY 2] TECHNOLOGY CHOICES
-(Detail the concrete frontend and backend components you are using based on the {tech_stack.upper()} stack here)
+({tech_instruction})
 
 #### [PRIORITY 3] DESIGN AND USABILITY
 (Define the secure UI/UX architecture and aesthetic principles for {mission_name} here)
@@ -508,19 +544,13 @@ def build_prompt(
 
 #### [PRIORITY 9] DOCKER AND CONTAINERIZATION
 (Provide the container architecture mapped to {selected_country} deployment environments here)
+
+---
+### [COMMAND FOR SECONDARY AI]
+(Write a detailed, technically-dense command for a developer AI (like ChatGPT/Claude) here. This command should instruct the secondary AI to generate the source code for the {mission_name} using the {tech_stack} stack, strictly following the security controls and jurisdiction rules defined in this blueprint.)
 """
 
-    # ── Code Generation Phase ───────────
-    code_gen_command = (
-        "CODE IMPLEMENTATION PHASE:\n"
-        "Generate the full, production-ready source code for the unified architectural design provided above.\n"
-        "MANDATORY: Synthesize a single cohesive solution that incorporates ALL modules: " + mission_name + ".\n"
-        "Do not use placeholders. Provide working code blocks with filenames.\n"
-        "After the code, generate a self-contained HTML artifact (```html) visualizing the feature set.\n"
-        "CONCLUDING NOTE: You may include a brief note summarizing the feature built.\n\n"
-        "WARNING: YOU MUST USE THE EXACT HEADINGS SHOWN IN THE TEMPLATE ABOVE (e.g., '#### [PRIORITY 1] DEVELOPMENT STRATEGIES'). DO NOT INVENT NEW HEADINGS.\n\n"
-        ">>> FINAL COMMAND: Copy the exact markdown structure of the template above, replacing the parenthetical instructions with your expert content. GENERATE NOW! <<<"
-    )
+        code_gen_command = ">>> FINAL COMMAND: Generate the blueprint now. Provide full technical depth for all 9 priorities. Replace parenthetical instructions with your analysis. Generate code blocks. <<<"
 
     # ── MITRE ATT&CK Defensive Mapping ──────
     mitre_block = (
@@ -533,7 +563,7 @@ def build_prompt(
         "  • Credential Access: bcrypt/Argon2; account lockout; MFA; no plaintext storage."
     )
 
-    # ── ASSEMBLE SEALED PROMPT ─────────────────────────────────
+    #  ASSEMBLE SEALED PROMPT 
     if is_chat_mode:
         full_prompt = f"""
 {system_rules}
@@ -555,30 +585,13 @@ JURISDICTION: {selected_country}
     else:
         full_prompt = f"""
 {system_rules}
-
-[MISSION DETAILS]
-{user_context.strip()}
-
-[JURISDICTION & SHIELD REQUIREMENTS]
-PRIMARY LAW: {selected_law}
-REQUIREMENTS:
-{jurisdiction_requirements}
-ENCRYPTION: {encryption_mandate}
-
-TECH STACK DIRECTIVES ({tech_stack.upper()}):
-{shield_directives}
-
-MITRE CONTROLS:
-{mitre_block}
-
-RAG CONTEXT: 
-{rag_context.strip() if rag_context else "Universal security baselines applied."}
-
-[MANDATORY RESPONSE TEMPLATE]
-You MUST fill out the following template exactly, applying all rules above:
-
+[MISSION] {user_context.strip()[:200]}
+[LAW] {selected_law} | {jurisdiction_requirements[:300]}...
+[SHIELD] {shield_directives[:300]}...
+[MITRE] {mitre_block[:200]}
+[RAG] {rag_context.strip()[:300] if rag_context else "Universal security baselines."}
+[TEMPLATE]
 {response_template}
-
 {code_gen_command}
 """
 

@@ -5,4 +5,4 @@ if torch.cuda.is_available():
     print("GPU name:", torch.cuda.get_device_name(0))
     print("Current device:", torch.cuda.current_device())
 else:
-    print("❌ CUDA is NOT available. Check your NVIDIA drivers and PyTorch version.")
+    print(" CUDA is NOT available. Check your NVIDIA drivers and PyTorch version.")

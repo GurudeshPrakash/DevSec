@@ -318,3 +318,8 @@ async def generate(data: ProjectInput):
             print("[Self-Learning] Skipped: insufficient depth or length.")
 
     return StreamingResponse(event_generator(), media_type="text/plain")
+
+if __name__ == "__main__":
+    import uvicorn
+    # Use string reference "main:app" for better stability on Windows
+    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=False)
